@@ -13,22 +13,24 @@ export function Hero() {
   const registration = projects.find(({ slug }) => slug === "mart-fight")?.registration;
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
+      {registration && (
+        <a className={styles.registration} href={registration.url}>
+          <span className={styles.registrationCopy}>
+            <small>{registration.label} · La Martinière alumni</small>
+            <strong>Join the Mart Fighter roster</strong>
+          </span>
+          <span className={styles.registrationAction}>
+            <span>Open sign-up form</span><ArrowUpRight size={22} />
+          </span>
+        </a>
+      )}
       <div className={styles.top}>
         <div>
           <p className={styles.role}>{profile.name}<span aria-hidden="true">/</span>{profile.role}</p>
           <h1 id="hero-title">I build things<br /><span>you can explore.</span></h1>
         </div>
         <div className={styles.bio}>
-          <p>Play the game, explore Constantia in 3D, or register your interest in joining the Mart Fighter roster. All inspired by my school, La Martinière College, Lucknow.</p>
-          {registration && (
-            <a className={styles.registration} href={registration.url}>
-              <span>
-                <small>La Martinière alumni</small>
-                <strong>{registration.label}</strong>
-              </span>
-              <ArrowUpRight size={18} />
-            </a>
-          )}
+          <p>Play a fighting game set in my school courtyard or explore Constantia in 3D. Both are inspired by La Martinière College, Lucknow.</p>
           <div className={styles.actions}>
             <a href={profile.resumeUrl} download="Adnan_Baig_Resume.pdf">Résumé PDF <span aria-hidden="true">↓</span></a>
             <a href="#work">More work <span aria-hidden="true">↓</span></a>
