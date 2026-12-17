@@ -107,9 +107,7 @@ Private repositories are labelled explicitly. PitchGenie's deployed URL is an ea
 
 The one-page resume lives at `public/Adnan_Baig_Resume.pdf`, with editable content in `data/resume.json`. The homepage and footer retain their existing direct-download URL.
 
-The active resume is tailored for **Squoosh.AI — Full-Stack Software Engineer, AI Product & Browser Automation**. It leads with ReproLab, then Don't Go Broke and SignalForge, and retains a concise Mart Fight entry about school and friendship. Python/FastAPI is described as project experience; simulated trading and regression-test drafts are not presented as live trading or automatically proven fixes. No employment title, dates or education credentials were changed.
-
-`public/Adnan_Baig_Squoosh_AI_Resume.pdf` is an identical, application-specific download. The previous general-purpose source is preserved unchanged in `data/resume.general.json` and Git history. The seven website case studies and their ordering are unchanged.
+The public résumé is general-purpose and includes clickable links to Mart Fighter and La Martinière 3D, both marked work in progress. The separate `public/Adnan_Baig_Squoosh_AI_Resume.pdf` remains the archived, application-specific version. The previous general-purpose source remains unchanged in `data/resume.general.json`.
 
 To regenerate with Python 3 and ReportLab:
 

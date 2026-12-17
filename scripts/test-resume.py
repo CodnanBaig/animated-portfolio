@@ -1,8 +1,7 @@
 """Offline checks for the generated, application-ready resume.
 
 Requires reportlab and pypdf. Run: python3 scripts/test-resume.py
-The historical/current content checks intentionally fail if this variant changes.
-Update those expectations when deliberately retargeting the resume.
+Checks the general public résumé and preserves the prior application PDF.
 """
 import hashlib
 import json
@@ -35,20 +34,23 @@ class ResumeChecks(unittest.TestCase):
         self.assertEqual(len(self.reader.pages), 1)
 
     def test_text_is_extractable(self):
-        for value in ['Adnan Baig', 'Frontend Developer', 'October 2021',
-                      'ReproLab', "Don't Go Broke", 'SignalForge', 'Mart Fight',
-                      'Python', 'FastAPI', 'PostgreSQL', 'Playwright', 'Masai School']:
+        for value in ['Adnan Baig', 'Full Stack Developer', 'October 2021',
+                      'ReproLab', "Don't Go Broke", 'dev-clean', 'Mart Fighter', 'La Martinière 3D',
+                      'Three.js', 'PostgreSQL', 'Playwright', 'Masai School']:
             self.assertIn(value, self.text)
+
+    def test_both_school_projects_are_marked_in_progress(self):
+        self.assertEqual(self.text.lower().count('work in progress'), 2)
 
     def test_selection_and_order(self):
         self.assertEqual([p['name'] for p in self.data['projects']],
-                         ['ReproLab', "Don't Go Broke", 'SignalForge', 'Mart Fight'])
+                         ["Don't Go Broke", 'ReproLab', 'dev-clean', 'Mart Fighter', 'La Martinière 3D'])
         positions = [self.text.index(p['name']) for p in self.data['projects']]
         self.assertEqual(positions, sorted(positions))
 
     def test_keeps_employment_and_education(self):
         previous = json.loads((ROOT / 'data/resume.general.json').read_text())
-        for key in ['company', 'role', 'period']:
+        for key in ['company', 'period']:
             self.assertEqual(self.data['experience'][key], previous['experience'][key])
         self.assertEqual(self.data['education'], previous['education'])
 
@@ -70,34 +72,34 @@ class ResumeChecks(unittest.TestCase):
                     actual.add(str(action['/URI']))
         self.assertEqual(expected, actual)
 
-    def test_public_case_study_links(self):
+    def test_project_destinations(self):
+        official = {
+            'Mart Fighter': 'https://mart-fighter.vercel.app',
+            'La Martinière 3D': 'https://la-martiniere-lucknow.vercel.app',
+        }
         for project in self.data['projects']:
-            for link in project['links']:
-                url = urlparse(link['url'])
-                self.assertEqual(url.scheme, 'https')
+            self.assertEqual(len(project['links']), 1)
+            link = project['links'][0]['url']
+            url = urlparse(link)
+            self.assertEqual(url.scheme, 'https')
+            if project['name'] in official:
+                self.assertEqual(link, official[project['name']])
+            else:
                 self.assertEqual(url.netloc, 'adnanbaigportfolio.netlify.app')
                 self.assertTrue(url.path.startswith('/work/'))
 
-    def test_variant_and_primary_assets_match(self):
-        alias = self.data['downloadFilename']
-        self.assertEqual(Path(alias).name, alias)
-        self.assertEqual((ROOT / 'public' / alias).read_bytes(), self.pdf.read_bytes())
+    def test_output_matches_download_and_archive_is_unchanged(self):
         self.assertEqual((ROOT / 'output/pdf/Adnan_Baig_Resume.pdf').read_bytes(),
                          self.pdf.read_bytes())
+        self.assertNotIn('downloadFilename', self.data)
+        alias = ROOT / 'public/Adnan_Baig_Squoosh_AI_Resume.pdf'
+        self.assertEqual(hashlib.sha256(alias.read_bytes()).hexdigest(), '9e3a0a88077ef157ef76b9b831a80d153264f88d93906817313e38fe4df2753e')
+        self.assertNotEqual(alias.read_bytes(), self.pdf.read_bytes())
 
     def test_repeatable_build(self):
         before = self.pdf.read_bytes()
         build()
         self.assertEqual(self.pdf.read_bytes(), before)
-
-    def test_scope_qualifiers_survive_rendering(self):
-        self.assertIn('project-based Python/FastAPI', ' '.join(self.text.split()))
-        self.assertIn('no real orders', self.text)
-        self.assertIn('test drafts', self.text)
-        self.assertIn('attachment to school', self.text)
-        self.assertIn('planning fighters', self.text)
-        self.assertIn('eventually face off as ourselves', ' '.join(self.text.split()))
-
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

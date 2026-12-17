@@ -1,6 +1,6 @@
 # Project image sources
 
-Captured or verified on 20 September 2026. Screenshots retain their original dimensions; the portfolio never fills a fixed crop with them.
+Case studies show actual project captures. The two homepage hero cards use a consistent wide crop; the case-study images retain their original dimensions.
 
 | Project | File | Source | Dimensions |
 | --- | --- | --- | --- |
@@ -9,7 +9,8 @@ Captured or verified on 20 September 2026. Screenshots retain their original dim
 | ReproLab | reprolab-live.jpg | Deployed replay workspace at reprolab.vercel.app; sample checkout session | 1470 × 836 |
 | PitchGenie | pitchgenie.png | pitcheme repository, docs/screenshots/dashboard/overview.png | 1440 × 1000 |
 | SignalForge | signalforge.png | crypto-ai-trader repository, docs/screenshots/signalforge-overview.png | 1440 × 1024 |
-| Mart Fight | mart-fight-gameplay.jpg | Deployed game, actual match after character selection | 1470 × 780 |
+| Mart Fighter | mart-fight-gameplay.jpg | Game capture: Winchy vs. Malla, Constantia Courtyard training match | 1440 × 810 |
+| La Martinière 3D | la-martiniere-3d.jpg | Published Constantia tour, evening render from Constantia through the day | 1200 × 671 |
 | TakeMeLive | takemelive.png | Deployed website landing page | 1280 × 720 |
 
 dev-clean uses selectable, documented command examples rather than a fabricated terminal result. Its current GitHub README describes the inspect, plan, and dry-run apply commands shown here.

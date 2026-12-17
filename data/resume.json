@@ -1,6 +1,6 @@
 {
   "name": "Adnan Baig",
-  "title": "Full-Stack Engineer | Browser Automation & AI-Assisted Development",
+  "title": "Full-Stack Developer",
   "location": "Chiang Mai, Thailand",
   "availability": "Open to remote engineering roles",
   "email": "adnanbaigofficial@gmail.com",
@@ -18,21 +18,35 @@
       "url": "https://in.linkedin.com/in/adnan-baig-74b8aa21a"
     }
   ],
-  "summary": "Full-stack engineer with professional development experience since 2021, grounded in React, Next.js and TypeScript. Builds browser debugging tools and data-backed applications with Node.js and PostgreSQL, plus project-based Python/FastAPI experience. Uses AI coding tools to accelerate implementation while reviewing changes, debugging across layers and validating behavior through automated tests.",
+  "summary": "Full-stack developer building web applications and developer tools professionally since 2021. I work across React, Next.js, Angular, Node.js and SQL, and validate AI-assisted changes with code review and automated tests.",
   "experience": {
     "company": "Kenmark ITan Solutions",
-    "role": "Frontend Developer",
+    "role": "Full Stack Developer",
     "period": "October 2021 - Present",
     "bullets": [
-      "Develop responsive React and Angular applications, reusable components, dashboards and forms; clarify requirements with product and design stakeholders.",
-      "Integrate REST APIs and investigate authentication, CORS, routing and data-flow defects across browser and service boundaries.",
-      "Support builds, hosting and environment troubleshooting across Next.js/Vite, Vercel, Netlify, PM2 and DNS."
+      "Develop responsive React and Angular applications with reusable components, dashboards and forms, working with product and design teams to clarify requirements.",
+      "Integrate REST APIs and troubleshoot authentication, CORS, routing and data-flow issues across frontend and service boundaries.",
+      "Support builds, hosting and environment configuration across Next.js/Vite, Vercel, Netlify, PM2 and DNS."
     ]
   },
   "projects": [
     {
+      "name": "Don't Go Broke",
+      "descriptor": "Personal finance application",
+      "stack": "Next.js, TypeScript, Supabase, PostgreSQL, Capacitor",
+      "links": [
+        {
+          "label": "Case study",
+          "url": "https://adnanbaigportfolio.netlify.app/work/dont-go-broke"
+        }
+      ],
+      "bullets": [
+        "Built a Next.js and Capacitor finance app with ledger-derived balances, recurring-bill reserves and transactional JSON restore."
+      ]
+    },
+    {
       "name": "ReproLab",
-      "descriptor": "Browser debugging & regression-test tooling",
+      "descriptor": "Browser debugging workbench",
       "stack": "TypeScript, Node.js, SQLite, libSQL, Playwright",
       "links": [
         {
@@ -41,83 +55,73 @@
         }
       ],
       "bullets": [
-        "Built a framework-independent browser recorder capturing masked interactions, errors and fetch/XHR metadata for timeline-based debugging.",
-        "Implemented owner-scoped SQL persistence, upload deduplication and deterministic Playwright test drafts; added API/security and browser regression checks."
+        "Built a browser recorder that captures masked interactions and errors, with owner-scoped SQL storage and deterministic Playwright test drafts."
       ]
     },
     {
-      "name": "Don't Go Broke",
-      "descriptor": "Data-backed personal finance application",
-      "stack": "React, Next.js, TypeScript, Supabase, PostgreSQL, Capacitor",
+      "name": "dev-clean",
+      "descriptor": "Workspace cleanup CLI",
+      "stack": "Node.js, JavaScript, TypeScript, GitHub Actions",
       "links": [
         {
           "label": "Case study",
-          "url": "https://adnanbaigportfolio.netlify.app/work/dont-go-broke"
+          "url": "https://adnanbaigportfolio.netlify.app/work/dev-clean"
         }
       ],
       "bullets": [
-        "Built a finance app with Supabase authentication and row-level ownership controls, ledger-derived balances and recurring-bill reserves.",
-        "Implemented transactional JSON restore with validation and rollback; added financial-logic, database-isolation and browser-journey tests."
+        "Built a Node.js cleanup CLI with expiring plans, reversible quarantine and restore, and Linux, macOS and Windows CI."
       ]
     },
     {
-      "name": "SignalForge",
-      "descriptor": "Python API & AI-assisted research simulator",
-      "stack": "Python, FastAPI, React, TypeScript, SQLite, Docker",
-      "links": [
-        {
-          "label": "Case study",
-          "url": "https://adnanbaigportfolio.netlify.app/work/signalforge"
-        }
-      ],
-      "bullets": [
-        "Built Python/FastAPI APIs and a React dashboard around a persistent SQLite paper-trading ledger and bounded LLM proposals; no real orders.",
-        "Separated model output from execution validation; tested stale data, duplicate requests and API/browser flows with external-provider fixtures."
-      ]
-    },
-    {
-      "name": "Mart Fight",
-      "descriptor": "A personal game about school and friendship",
+      "name": "Mart Fighter",
+      "descriptor": "Browser fighting game, work in progress",
       "stack": "TypeScript, Phaser, Vite, Vitest, Playwright",
       "links": [
         {
-          "label": "Case study",
-          "url": "https://adnanbaigportfolio.netlify.app/work/mart-fight"
+          "label": "Play game",
+          "url": "https://mart-fighter.vercel.app"
         }
       ],
       "bullets": [
-        "Created a browser fighting game from my attachment to school; planning fighters based on actual school friends so we can eventually face off as ourselves."
+        "Created a browser fighting game inspired by La Martinière College, with campus arenas, friend-inspired fighters, and keyboard and touch controls."
+      ]
+    },
+    {
+      "name": "La Martinière 3D",
+      "descriptor": "Interactive campus reconstruction, work in progress",
+      "stack": "Three.js, JavaScript, WebGL",
+      "links": [
+        {
+          "label": "Explore 3D tour",
+          "url": "https://la-martiniere-lucknow.vercel.app"
+        }
+      ],
+      "bullets": [
+        "Built an interactive 3D reconstruction of Constantia and a campus tour with historical context for La Martinière College, Lucknow."
       ]
     }
   ],
   "skills": [
     {
-      "label": "Frontend",
+      "label": "Languages & UI",
       "value": "TypeScript, JavaScript, React, Next.js, Angular, HTML, CSS, Tailwind CSS"
     },
     {
-      "label": "APIs & data",
-      "value": "Node.js, HTTP/REST, SQL, PostgreSQL, Supabase, SQLite; Python/FastAPI (projects)"
+      "label": "Backend & data",
+      "value": "Node.js, REST APIs, PostgreSQL, Supabase, SQLite, Prisma, MongoDB"
     },
     {
       "label": "Quality & delivery",
-      "value": "Playwright browser automation, Vitest, GitHub Actions, Git, Vercel, Netlify"
+      "value": "Vitest, Playwright, GitHub Actions, Git, Vercel, Netlify, Capacitor"
     },
     {
       "label": "AI-assisted workflow",
-      "value": "Cursor, Claude, reviewed code changes, regression tests; LLM APIs / OpenRouter"
+      "value": "Cursor, Claude; project experience with LLM APIs and OpenRouter"
     }
   ],
   "education": {
     "school": "Masai School",
     "program": "Full Stack Web Development Program",
     "details": "Nine-month program covering JavaScript, React, Node.js, Express, MongoDB, and data structures and algorithms."
-  },
-  "downloadFilename": "Adnan_Baig_Squoosh_AI_Resume.pdf",
-  "application": {
-    "company": "Squoosh.AI",
-    "role": "Full-Stack Software Engineer - AI Product & Browser Automation",
-    "postingUrl": "https://wellfound.com/jobs/4697974-full-stack-software-engineer-ai-product-browser-automation",
-    "notes": "Tailored project selection; professional title and dates retained. Python/FastAPI is project experience. Friend-inspired fighters and shared play remain a vision."
   }
 }

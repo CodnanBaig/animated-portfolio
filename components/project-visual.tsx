@@ -13,10 +13,12 @@ export function ProjectLinks({ project }: { project: Project }) {
           <ArrowUpRight size={16} />
         </a>
       )}
-      <a href={project.githubUrl} target="_blank" rel="noreferrer">
-        GitHub{project.sourcePrivate ? " (private)" : ""}
-        <ArrowUpRight size={16} />
-      </a>
+      {project.githubUrl && (
+        <a href={project.githubUrl} target="_blank" rel="noreferrer">
+          GitHub{project.sourcePrivate ? " (private)" : ""}
+          <ArrowUpRight size={16} />
+        </a>
+      )}
     </div>
   );
 }

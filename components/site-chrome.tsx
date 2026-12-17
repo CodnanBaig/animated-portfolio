@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { profile } from "@/data/portfolio";
+import { profile, projectCount } from "@/data/portfolio";
 import { ArrowUpRight, CloseIcon, MenuIcon } from "./icons";
 import { useExperience } from "./experience-provider";
 
@@ -25,7 +25,7 @@ export function SiteHeader() {
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           <Link href="/#work">
-            Work <sup>07</sup>
+            Work <sup>{projectCount}</sup>
           </Link>
           <Link href="/#about">About</Link>
           <a href="#contact">
@@ -66,7 +66,7 @@ export function SiteHeader() {
         </div>
         <nav aria-label="Mobile navigation">
           <Link onClick={close} href="/#work">
-            The work <sup>07</sup>
+            The work <sup>{projectCount}</sup>
           </Link>
           <Link onClick={close} href="/#about">
             The person
@@ -132,6 +132,9 @@ export function SiteFooter() {
           </a>
           <a href={profile.social.linkedin} target="_blank" rel="noreferrer">
             LinkedIn <ArrowUpRight size={16} />
+          </a>
+          <a href={profile.social.instagram} target="_blank" rel="noreferrer">
+            Instagram <ArrowUpRight size={16} />
           </a>
         </div>
       </div>

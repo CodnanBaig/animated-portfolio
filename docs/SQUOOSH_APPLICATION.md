@@ -23,10 +23,10 @@ Review this wording against the exact feature you can demonstrate and explain. S
 
 ## Files
 
-- `data/resume.json`: active tailored source.
+- Tailored source: `data/resume.json` at commit `39e6020`. Current `data/resume.json` is the public, general-purpose source.
 - `data/resume.general.json`: unchanged previous source.
-- `public/Adnan_Baig_Resume.pdf`: existing site-download path.
-- `public/Adnan_Baig_Squoosh_AI_Resume.pdf`: identical application-specific copy.
+- `public/Adnan_Baig_Resume.pdf`: current general-purpose download.
+- `public/Adnan_Baig_Squoosh_AI_Resume.pdf`: archived application-specific download, preserved unchanged.
 - `scripts/build-resume.py`: reproducible generator; one-page overflow guard.
 - `scripts/test-resume.py`: offline tests; requires `reportlab` and `pypdf`.
 

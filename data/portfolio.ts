@@ -23,8 +23,9 @@ export type Project = {
   visual: ProjectVisual;
   number: string;
   category: string;
+  status?: "Work in progress";
   image?: string;
-  githubUrl: string;
+  githubUrl?: string;
   liveUrl?: string;
   liveLabel?: string;
   imageWidth?: number;
@@ -48,11 +49,12 @@ export const profile = {
   social: {
     github: "https://github.com/CodnanBaig",
     linkedin: "https://in.linkedin.com/in/adnan-baig-74b8aa21a",
+    instagram: "https://www.instagram.com/thewinchy/",
     email: "mailto:adnanbaigofficial@gmail.com",
   },
   metrics: [
     { value: "4+", label: "years building products" },
-    { value: "07", label: "selected projects" },
+    { value: "08", label: "selected projects" },
     { value: "04", label: "product disciplines" },
     { value: "2021", label: "building professionally since" },
   ],
@@ -218,36 +220,37 @@ export const projects: Project[] = [
   },
   {
     slug: "mart-fight",
-    title: "Mart Fight",
+    title: "Mart Fighter",
     eyebrow: "School memories. Familiar faces. Friendly fights.",
     year: "2026",
     summary:
       "A personal browser fighting game, born from my attachment to my school and the friendships I made there.",
     description:
-      "My school and the people I knew there still mean a lot to me. Mart Fight turns that connection into something playful: a game we can keep building on and, eventually, enjoy together as our own characters.",
+      "My school and the people I knew there still mean a lot to me. Mart Fighter turns that connection into something playful: a game we can keep building on and, eventually, enjoy together as our own characters.",
     challenge:
       "The aim is to make a game that feels personal to the people it is about. Familiar places and recognizable characters matter as much as keeping the controls understandable and the fights enjoyable.",
     approach:
-      "I’m building the game in TypeScript and Phaser, with fixed-step combat and browser checks supporting the experience. As it develops, I want to work with my actual school friends on fighters that feel recognizable and personal to them.",
+      "I built the game in TypeScript and Phaser, with fixed-step combat, keyboard and touch input, and automated browser checks. The characters and arenas draw on school friends and recognizable campus locations.",
     outcome:
-      "A playable browser prototype rooted in school memories. The school-friend roster and a shared experience where we can face off as ourselves are creative goals; a complete roster and online multiplayer are not available yet.",
+      "A playable browser fighting game with friend-inspired fighters, campus arenas, and a training mode. Public online multiplayer is not part of this release.",
     impact: [
       "A personal project about school and friendship",
-      "Playable browser fighting-game prototype",
+      "Playable browser fighting game",
       "Understandable keyboard and touch controls",
-      "Friend-inspired fighters planned as it grows",
+      "Friend-inspired fighters and campus arenas",
     ],
     stack: ["TypeScript", "Phaser", "Vite", "Playwright"],
     visual: "screenshot",
     number: "06",
     category: "Personal game project",
+    status: "Work in progress",
     image: "/projects/mart-fight-gameplay.jpg",
-    imageWidth: 1470,
-    imageHeight: 780,
+    imageWidth: 1440,
+    imageHeight: 810,
     sourcePrivate: true,
     githubUrl: "https://github.com/CodnanBaig/mart-fight",
-    liveUrl: "https://mart-fight.vercel.app",
-    liveLabel: "Live demo",
+    liveUrl: "https://mart-fighter.vercel.app",
+    liveLabel: "Play Mart Fighter",
   },
   {
     slug: "takemelive",
@@ -281,7 +284,31 @@ export const projects: Project[] = [
     liveUrl: "https://takemelive.vercel.app",
     liveLabel: "Live demo",
   },
+  {
+    slug: "la-martiniere-3d",
+    title: "La Martinière 3D",
+    eyebrow: "Explore Constantia in three dimensions",
+    year: "2026",
+    summary: "An interactive reconstruction of Constantia and the La Martinière College campus in Lucknow.",
+    description: "I built a browser-based visit to the school I remember, placing Constantia at the center of an interactive campus and history tour.",
+    challenge: "A historic campus has details and spatial relationships that a flat gallery cannot convey. The visitor needed room to explore without losing their bearings.",
+    approach: "I built a real-time Three.js scene with an aerial campus view, a closer look at Constantia, and historical context alongside the tour.",
+    outcome: "An independent, playable-in-browser campus tour that connects an architectural model with the history of La Martinière College, Lucknow.",
+    impact: ["Real-time 3D reconstruction", "Campus and history views", "Independent project inspired by my school"],
+    stack: ["Three.js", "JavaScript", "WebGL"],
+    visual: "screenshot",
+    number: "08",
+    category: "Interactive 3D experience",
+    status: "Work in progress",
+    image: "/projects/la-martiniere-3d.jpg",
+    imageWidth: 1200,
+    imageHeight: 671,
+    liveUrl: "https://la-martiniere-lucknow.vercel.app",
+    liveLabel: "Explore La Martinière 3D",
+  },
 ];
+
+export const projectCount = String(projects.length).padStart(2, "0");
 
 export const experience = [
   {

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Project } from "@/data/portfolio";
+import { projectCount, type Project } from "@/data/portfolio";
 import { SiteHeader, SiteFooter } from "./site-chrome";
 import { ProjectVisual, ProjectLinks } from "./project-visual";
 import { ArrowLeft, ArrowUpRight } from "./icons";
@@ -23,7 +23,7 @@ export function CaseStudyShell({
           <div className="case-title-row">
             <div>
               <span className="section-label">
-                {project.category} · {project.year}
+                {project.category} · {project.year}{project.status && ` · ${project.status}`}
               </span>
               <h1>
                 {project.title}
@@ -32,7 +32,7 @@ export function CaseStudyShell({
             </div>
             <span className="case-number">
               {project.number}
-              <span>/ 07</span>
+              <span>/ {projectCount}</span>
             </span>
           </div>
           <div className="case-intro">
@@ -96,7 +96,7 @@ export function CaseStudyShell({
         <Link className="next-project" href={`/work/${nextProject.slug}`}>
           <div>
             <span className="section-label">
-              Keep exploring · {nextProject.number} / 07
+              Keep exploring · {nextProject.number} / {projectCount}
             </span>
             <h2>{nextProject.title}</h2>
             <p>{nextProject.eyebrow}</p>
