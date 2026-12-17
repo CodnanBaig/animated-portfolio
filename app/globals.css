@@ -867,7 +867,8 @@ body:has(dialog[open]) {
 }
 .social-links {
   display: flex;
-  gap: 30px;
+  flex-wrap: wrap;
+  gap: 0 30px;
   font-size: 12px;
 }
 .social-links > a {
@@ -1716,7 +1717,7 @@ html[data-motion="off"] *::after {
   .social-links {
     margin-top: 30px;
     font-size: 11px;
-    gap: 24px;
+    gap: 0 24px;
   }
   .footer-colophon {
     font-size: 8px;

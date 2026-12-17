@@ -32,6 +32,29 @@
   font-size: clamp(13px, 1.2vw, 16px);
   line-height: 1.65;
 }
+.registration {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 13px;
+  margin-top: 12px;
+  border: 1px solid var(--copper);
+  background: #211c17;
+  color: var(--copper);
+}
+.registration:hover { background: #32261d; }
+.registration small, .registration strong { display: block; }
+.registration small {
+  font-size: 10px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.registration strong {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 600;
+}
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -105,7 +128,7 @@
   font-size: 13px;
 }
 .launch:hover { text-decoration: underline; text-underline-offset: 4px; }
-.visual:focus-visible, .launch:focus-visible, .actions a:focus-visible {
+.visual:focus-visible, .launch:focus-visible, .registration:focus-visible, .actions a:focus-visible {
   outline: 2px solid var(--copper);
   outline-offset: -2px;
 }
@@ -125,6 +148,7 @@
   .hero { padding-top: 76px; }
   .top, .showcase { grid-template-columns: minmax(0, 1fr); }
   .top { gap: 14px; }
+  .registration { margin-top: 9px; }
   .role { font-size: 11px; }
   .hero h1 { font-size: clamp(38px, 10vw, 57px); }
   .actions { margin-top: 2px; }

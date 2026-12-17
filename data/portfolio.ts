@@ -28,6 +28,7 @@ export type Project = {
   githubUrl?: string;
   liveUrl?: string;
   liveLabel?: string;
+  registration?: { url: string; label: string };
   imageWidth?: number;
   imageHeight?: number;
   secondaryImage?: string;
@@ -251,6 +252,10 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/CodnanBaig/mart-fight",
     liveUrl: "https://mart-fighter.vercel.app",
     liveLabel: "Play Mart Fighter",
+    registration: {
+      url: "https://mart-fighter-alumni.vercel.app/",
+      label: "Mart Fighter registration",
+    },
   },
   {
     slug: "takemelive",

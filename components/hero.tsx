@@ -10,6 +10,7 @@ const highlights = [
 ];
 
 export function Hero() {
+  const registration = projects.find(({ slug }) => slug === "mart-fight")?.registration;
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.top}>
@@ -18,7 +19,16 @@ export function Hero() {
           <h1 id="hero-title">I build things<br /><span>you can explore.</span></h1>
         </div>
         <div className={styles.bio}>
-          <p>Two projects inspired by my school, La Martinière College, Lucknow: a fighting game set in familiar places and a 3D reconstruction of Constantia.</p>
+          <p>Play the game, explore Constantia in 3D, or register your interest in joining the Mart Fighter roster. All inspired by my school, La Martinière College, Lucknow.</p>
+          {registration && (
+            <a className={styles.registration} href={registration.url}>
+              <span>
+                <small>La Martinière alumni</small>
+                <strong>{registration.label}</strong>
+              </span>
+              <ArrowUpRight size={18} />
+            </a>
+          )}
           <div className={styles.actions}>
             <a href={profile.resumeUrl} download="Adnan_Baig_Resume.pdf">Résumé PDF <span aria-hidden="true">↓</span></a>
             <a href="#work">More work <span aria-hidden="true">↓</span></a>
