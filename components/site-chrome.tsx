@@ -141,6 +141,7 @@ export function SiteFooter() {
       <div className="footer-colophon">
         <span>© {new Date().getFullYear()} Adnan Baig</span>
         <span>Based in {profile.location}.</span>
+        <a href="/privacy">Privacy</a>
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>

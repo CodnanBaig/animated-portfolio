@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { Analytics } from "@/components/analytics";
 import { ExperienceProvider } from "@/components/experience-provider";
 import { siteUrl } from "@/lib/site-url";
 
@@ -53,6 +54,7 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth">
       <body>
         <ExperienceProvider>{children}</ExperienceProvider>
+        <Analytics />
       </body>
     </html>
   );

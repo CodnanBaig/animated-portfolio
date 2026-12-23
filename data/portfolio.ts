@@ -250,7 +250,7 @@ export const projects: Project[] = [
     imageHeight: 810,
     sourcePrivate: true,
     githubUrl: "https://github.com/CodnanBaig/mart-fight",
-    liveUrl: "/mart-fighter/",
+    liveUrl: "https://martfighter.codnanbaig.com/",
     liveLabel: "Play Mart Fighter",
     registration: {
       url: "https://mart-fighter-alumni.vercel.app/",
@@ -308,7 +308,7 @@ export const projects: Project[] = [
     image: "/projects/la-martiniere-3d.jpg",
     imageWidth: 1200,
     imageHeight: 671,
-    liveUrl: "/lamartiniere3d/",
+    liveUrl: "https://lamartiniere3d.codnanbaig.com/",
     liveLabel: "Explore La Martinière 3D",
   },
 ];
