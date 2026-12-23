@@ -9,5 +9,7 @@ export function Analytics() {
   useEffect(() => {
     window.dispatchEvent(new Event("codnanbaig-page-view"));
   }, [pathname]);
-  return <Script src="/analytics.js" strategy="afterInteractive" />;
+  return pathname.replace(/\/$/, "") === "/support"
+    ? null
+    : <Script src="/analytics.js" strategy="afterInteractive" />;
 }

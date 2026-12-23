@@ -2,7 +2,8 @@
 (() => {
   'use strict';
   const sites = new Set(['codnanbaig.com', 'www.codnanbaig.com', 'martfighter.codnanbaig.com', 'lamartiniere3d.codnanbaig.com']);
-  if (!sites.has(location.hostname) || window.__codnanbaigAnalytics) return;
+  const isSupportPage = () => location.pathname.replace(/\/$/, '') === '/support';
+  if (!sites.has(location.hostname) || isSupportPage() || window.__codnanbaigAnalytics) return;
   window.__codnanbaigAnalytics = true;
   const id = 'G-FV1B71PR0J';
   const preference = 'codnanbaig_analytics';
@@ -18,7 +19,7 @@
     try { const u = new URL(raw); return /^https?:$/.test(u.protocol) ? u.origin + u.pathname : ''; } catch { return ''; }
   }
   function send(name, parameters) {
-    if (!enabled || choice() !== 'yes' || typeof window.gtag !== 'function') return;
+    if (isSupportPage() || !enabled || choice() !== 'yes' || typeof window.gtag !== 'function') return;
     window.gtag('event', name, { ...parameters, page_location: safeUrl(location.href), page_referrer: safeUrl(document.referrer) });
   }
   function pageView() {
