@@ -26,15 +26,8 @@
 .qr svg { width: 100%; height: 100%; display: block; }
 .recipient { font-size: 13px; text-align: center; margin: 11px auto 16px; line-height: 1.5; }
 .recipient small { display: block; color: var(--muted); font-size: 11px; }
-.payment { border-top: 1px solid var(--line); padding: 14px 0 0; }
-.upiLabel { font-size: 10px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 6px; }
-.idRow { font-size: 13px; color: var(--ink); font-weight: 500; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.address { overflow-wrap: anywhere; min-width: 0; user-select: all; }
-.copy { border: 1px solid var(--line); background: transparent; color: var(--copper); font-size: 11px; padding: 12px; min-height: 44px; flex-shrink: 0; }
-.copy:hover { border-color: var(--copper); }
-.copyStatus { display: block; font-size: 11px; color: var(--copper); line-height: 1.45; }
-.copyStatus:not(:empty) { margin: 8px 0; }
-.pay { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; background: var(--copper); color: #24180e; padding: 12px 14px; min-height: 44px; margin-top: 12px; font-size: 13px; font-weight: 600; }
+.payment { border-top: 1px solid var(--line); padding: 10px 0 0; }
+.pay { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; background: var(--copper); color: #24180e; padding: 12px 14px; min-height: 44px; margin-top: 0; font-size: 13px; font-weight: 600; }
 .pay:hover { background: #ffd1a1; }
 .card .fallback { font-size: 11px; margin: 8px 0 0; }
 .card .tip { background: #e6b7880b; border: 1px solid #e6b78826; padding: 11px 14px; font-size: 11px; margin: 16px 0 0; color: var(--muted); }

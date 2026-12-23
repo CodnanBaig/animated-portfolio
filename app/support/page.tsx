@@ -21,7 +21,7 @@ function getPayment() {
     "&pn=" + encodeURIComponent("Adnan Baig") + "&cu=INR";
   const { data, size } = encode(uri, { ecc: "M", border: 0 });
   const path = data.flatMap((row, y) => row.flatMap((dark, x) => dark ? [`M${x} ${y}h1v1h-1z`] : [])).join("");
-  return { address, uri, path, size };
+  return { uri, path, size };
 }
 export default async function SupportPage() {
   const requestHeaders = await headers();
@@ -69,8 +69,8 @@ export default async function SupportPage() {
                   </svg>
                 </div>
                 <div className={styles.recipient}>Adnan Baig<small>Personal, independent creator</small></div>
-                <PaymentControls address={payment.address} uri={payment.uri} />
-                <p className={styles.tip}><strong>Before you pay:</strong> Verify the recipient name and UPI ID in your app. Choose your own amount; if the recipient does not match, do not continue.</p>
+                <PaymentControls uri={payment.uri} />
+                <p className={styles.tip}><strong>Before you pay:</strong> Verify that Adnan Baig is the recipient in your UPI app. Choose your own amount; if the recipient does not match, do not continue.</p>
               </>
             ) : (
               <p role="status" className={styles.tip}><strong>UPI support is currently unavailable.</strong> The payment details are not configured yet. Please check back later.</p>
