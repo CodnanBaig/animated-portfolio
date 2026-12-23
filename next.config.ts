@@ -8,24 +8,31 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   turbopack: { root: process.cwd() },
   skipTrailingSlashRedirect: true,
-  async rewrites() {
+  async redirects() {
+    const legacyHosts = [
+      "adnanbaigportfolio.netlify.app",
+      "main--adnanbaigportfolio.netlify.app",
+      "animated-portfolio-cyan-seven.vercel.app",
+      "animated-portfolio-codnanbaigs-projects.vercel.app",
+      "animated-portfolio-git-main-codnanbaigs-projects.vercel.app",
+    ];
     return [
       {
-        source: "/mart-fighter/",
-        destination: "https://mart-fighter.vercel.app/",
-      },
-      {
         source: "/mart-fighter/:path*",
-        destination: "https://mart-fighter.vercel.app/:path*",
-      },
-      {
-        source: "/lamartiniere3d/",
-        destination: "https://la-martiniere-lucknow.vercel.app/",
+        destination: "https://martfighter.codnanbaig.com/:path*",
+        permanent: true,
       },
       {
         source: "/lamartiniere3d/:path*",
-        destination: "https://la-martiniere-lucknow.vercel.app/:path*",
+        destination: "https://lamartiniere3d.codnanbaig.com/:path*",
+        permanent: true,
       },
+      ...legacyHosts.map((hostname) => ({
+        source: "/:path*",
+        has: [{ type: "host" as const, value: hostname.replaceAll(".", "\\.") }],
+        destination: "https://codnanbaig.com/:path*",
+        permanent: true,
+      })),
     ];
   },
   async headers() {
