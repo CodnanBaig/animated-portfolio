@@ -11,11 +11,11 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
-        source: "/streetfighter/",
+        source: "/mart-fighter/",
         destination: "https://mart-fighter.vercel.app/",
       },
       {
-        source: "/streetfighter/:path*",
+        source: "/mart-fighter/:path*",
         destination: "https://mart-fighter.vercel.app/:path*",
       },
       {

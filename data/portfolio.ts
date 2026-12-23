@@ -250,7 +250,7 @@ export const projects: Project[] = [
     imageHeight: 810,
     sourcePrivate: true,
     githubUrl: "https://github.com/CodnanBaig/mart-fight",
-    liveUrl: "/streetfighter/",
+    liveUrl: "/mart-fighter/",
     liveLabel: "Play Mart Fighter",
     registration: {
       url: "https://mart-fighter-alumni.vercel.app/",

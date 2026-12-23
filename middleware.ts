@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const subpaths = new Set(["/streetfighter", "/lamartiniere3d"]);
+const subpaths = new Set(["/mart-fighter", "/lamartiniere3d"]);
 
 export function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -15,5 +15,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/streetfighter", "/lamartiniere3d"],
+  matcher: ["/mart-fighter", "/lamartiniere3d"],
 };
