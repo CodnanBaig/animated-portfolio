@@ -12,6 +12,7 @@ Case studies show actual project captures. The two homepage hero cards use a con
 | Mart Fighter | mart-fight-gameplay.jpg | Game capture: Winchy vs. Malla, Constantia Courtyard training match | 1440 × 810 |
 | La Martinière 3D | la-martiniere-3d.jpg | Published Constantia tour, evening render from Constantia through the day | 1200 × 671 |
 | TakeMeLive | takemelive.png | Deployed website landing page | 1280 × 720 |
+| Earth Sim | earth-sim.jpg | Gameplay captured over Kaze Village as a 51% Nova sends a wave across the pier | 1152 × 690 |
 
 dev-clean uses selectable, documented command examples rather than a fabricated terminal result. Its current GitHub README describes the inspect, plan, and dry-run apply commands shown here.
 

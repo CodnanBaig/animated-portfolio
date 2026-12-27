@@ -25,6 +25,8 @@ export type Project = {
   category: string;
   status?: "Work in progress";
   image?: string;
+  imageAlt?: string;
+  demo?: { url: string; label: string };
   githubUrl?: string;
   liveUrl?: string;
   liveLabel?: string;
@@ -55,7 +57,7 @@ export const profile = {
   },
   metrics: [
     { value: "4+", label: "years building products" },
-    { value: "08", label: "selected projects" },
+    { value: "09", label: "selected projects" },
     { value: "04", label: "product disciplines" },
     { value: "2021", label: "building professionally since" },
   ],
@@ -310,6 +312,40 @@ export const projects: Project[] = [
     imageHeight: 671,
     liveUrl: "https://lamartiniere3d.codnanbaig.com/",
     liveLabel: "Explore La Martinière 3D",
+  },
+  {
+    slug: "earth-sim",
+    title: "Earth Sim",
+    eyebrow: "A world that remembers where you hit it",
+    year: "2026",
+    summary:
+      "Fly from a village pier into orbit, cut a tunnel through a mountain or send a tsunami across the bay. Play in your browser with a keyboard and mouse or use your hands and face.",
+    description:
+      "I wanted to see what would happen after the blast. If I cut through a mountain under a city, would the street above it hold? If I hit the sea, where would all that water go?",
+    challenge:
+      "A tunnel has to stay open when you fly through it. A building needs to fall when it loses its footing. And the wave you see carrying a boat inland has to reach the beach before it can uproot a tree.",
+    approach:
+      "I built a spherical world in Three.js. The game checks the ground beneath buildings after each cut and samples the coastline as a wave travels. The same water heights drive the visible crest and the motion of debris. Optional hand and face tracking runs locally in the browser.",
+    outcome:
+      "Try the tsunami demo. Leave the aim where it starts, hold B until Nova reaches about 51%, then release. Watch the sailboats as the wave reaches the pier. Reload the demo and try a lighter hit to see how far the water travels.",
+    impact: [
+      "Continuous flight from the seabed to orbit",
+      "Terrain you can cut through and revisit",
+      "Waves shaped by the shoreline and the strength of the hit",
+      "Optional camera controls with on-device tracking",
+    ],
+    stack: ["TypeScript", "Three.js", "WebGL", "MediaPipe", "Vite"],
+    visual: "screenshot",
+    number: "09",
+    category: "Browser game",
+    image: "/projects/earth-sim.jpg",
+    imageAlt: "A flying character watches a breaking wave lift sailboats off the pier in Kaze Village.",
+    imageWidth: 1152,
+    imageHeight: 690,
+    sourcePrivate: true,
+    liveUrl: "https://earthsim.codnanbaig.com/",
+    liveLabel: "Play Earth Sim",
+    demo: { url: "https://earthsim.codnanbaig.com/?seed=0&tsunami=1", label: "Tsunami demo" },
   },
 ];
 

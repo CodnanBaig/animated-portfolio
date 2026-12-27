@@ -13,6 +13,12 @@ export function ProjectLinks({ project }: { project: Project }) {
           <ArrowUpRight size={16} />
         </a>
       )}
+      {project.demo && (
+        <a href={project.demo.url} target="_blank" rel="noreferrer">
+          {project.demo.label}
+          <ArrowUpRight size={16} />
+        </a>
+      )}
       {project.registration && (
         <a href={project.registration.url}>
           {project.registration.label}
@@ -103,7 +109,7 @@ export function ProjectVisual({
           src={project.image}
           width={project.imageWidth}
           height={project.imageHeight}
-          alt={`${project.title} application interface`}
+          alt={project.imageAlt ?? `${project.title} application interface`}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
         />
@@ -132,7 +138,7 @@ export function ProjectVisual({
           src={project.image}
           width={project.imageWidth}
           height={project.imageHeight}
-          alt={`${project.title} full application screenshot`}
+          alt={project.imageAlt ?? `${project.title} full application screenshot`}
         />
         <p>Original image proportions. Every detail intact.</p>
       </dialog>

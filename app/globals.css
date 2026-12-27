@@ -968,6 +968,10 @@ body:has(dialog[open]) {
 .case-stage.project-mart-fight {
   background: #332827;
 }
+.case-stage.project-earth-sim,
+.index-image.project-earth-sim {
+  background: #1b3444;
+}
 .case-stage.project-takemelive {
   background: #343329;
 }

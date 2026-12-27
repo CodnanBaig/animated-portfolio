@@ -14,10 +14,10 @@ Built with Next.js 15, React 19, TypeScript, GSAP, and custom CSS. Visual direct
 
 - A direct introduction with work and contact links
 - Scroll-linked parallax and a stacked reel for three flagship projects
-- An expandable index for four additional projects
+- An expandable index for six additional projects, including the Earth Sim tsunami demo
 - Seven case-study routes under `/work/[slug]`
 - Real screenshots with intrinsic proportions and keyboard-accessible image dialogs
-- GitHub links for every project and deployment links where available
+- Play, demo and source links where available
 - Reduced-motion support and a persistent motion switch
 - SEO metadata, Open Graph image, sitemap, robots, and web manifest
 
