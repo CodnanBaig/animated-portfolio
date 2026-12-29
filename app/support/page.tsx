@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { encode } from "uqr";
 import { PaymentControls } from "./payment-controls";
+import { getBankTransfer } from "./bank-transfer";
 import styles from "./support.module.css";
 
 export const dynamic = "force-dynamic";
@@ -27,6 +28,10 @@ export default async function SupportPage() {
   const requestHeaders = await headers();
   if (requestHeaders.get("host")?.toLowerCase() !== "codnanbaig.com") notFound();
   const payment = getPayment();
+  const bankTransfer = getBankTransfer();
+  const bankUrl = "https://codnanbaig.com/support/bank";
+  const bankQr = encode(bankUrl, { ecc: "M", border: 0 });
+  const bankPath = bankQr.data.flatMap((row, y) => row.flatMap((dark, x) => dark ? [`M${x} ${y}h1v1h-1z`] : [])).join("");
   return (
     <div className={styles.page}>
       <header className={styles.header}>
@@ -56,10 +61,25 @@ export default async function SupportPage() {
               </figure>
             </div>
           </section>
-          <aside className={styles.card} aria-label="Optional support via UPI">
-            <div className={styles.cardTop}><span>Support via UPI</span>{payment && <span className={styles.badge}>Choose any amount</span>}</div>
+          <aside className={styles.card} aria-label="Optional payment methods">
+            <div className={styles.cardTop}><span>Support the work</span>{(payment || bankTransfer) && <span className={styles.badge}>Choose any amount</span>}</div>
             <h2>A little goes a long way.</h2>
-            {payment ? (
+            {bankTransfer ? (
+              <>
+                <p>Scan with your phone’s camera to open the bank transfer details, then copy them into your banking app.</p>
+                <a href="/support/bank" className={styles.qr} aria-label="Open bank transfer details">
+                  <svg viewBox={`-4 -4 ${bankQr.size + 8} ${bankQr.size + 8}`} role="img" aria-label="Bank transfer details QR code" shapeRendering="crispEdges">
+                    <rect x="-4" y="-4" width={bankQr.size + 8} height={bankQr.size + 8} fill="#fff" />
+                    <path d={bankPath} fill="#000" />
+                  </svg>
+                </a>
+                <div className={styles.recipient}>Adnan Baig<small>Federal Bank · Jupiter</small></div>
+                <a className={styles.pay} href="/support/bank">View &amp; copy bank details <span aria-hidden="true">↗</span></a>
+                <p className={styles.fallback}>On the same phone? Tap the button above instead of scanning.</p>
+                {payment && <PaymentControls uri={payment.uri} alternative />}
+                <p className={styles.tip}><strong>Before you pay:</strong> Verify the recipient is Adnan Baig in your banking or UPI app. Choose your own amount.</p>
+              </>
+            ) : payment ? (
               <>
                 <p>Open your preferred UPI app and scan the code, or pay from the same phone using the button below.</p>
                 <div className={styles.qr}>

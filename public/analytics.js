@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const sites = new Set(['codnanbaig.com', 'www.codnanbaig.com', 'martfighter.codnanbaig.com', 'lamartiniere3d.codnanbaig.com']);
-  const isSupportPage = () => location.pathname.replace(/\/$/, '') === '/support';
+  const isSupportPage = () => /^\/support(?:\/|$)/.test(location.pathname);
   if (!sites.has(location.hostname) || isSupportPage() || window.__codnanbaigAnalytics) return;
   window.__codnanbaigAnalytics = true;
   const id = 'G-FV1B71PR0J';
